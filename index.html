@@ -1032,7 +1032,7 @@ function drawMap(){
 let zm=innerWidth<=760?0:1;
 function setZ(){const b=$('#mapbox'),s=b.querySelector('svg'),lo=b.clientWidth>=1080?1:0;zm=Math.max(lo,Math.min(2,zm));const sg=L?1:-1,k=(sg*b.scrollLeft+b.clientWidth/2)/(b.scrollWidth||1);s.style.minWidth=zm?'1080px':'0';s.style.width=zm==2?'max(1640px,150%)':'100%';b.scrollLeft=sg*(k*b.scrollWidth-b.clientWidth/2);const B=$$('#zm button');if(B.length){B[0].disabled=zm==2;B[1].disabled=zm==lo}}
 function center(e){const b=$('#mapbox'),r=e.getBoundingClientRect(),z=b.getBoundingClientRect();b.scrollLeft+=r.left+r.width/2-z.left-z.width/2}
-function focusLine(k){const p=$(`.ln[data-l="${k}"]`),b=$('#mapbox');let r=p.getBoundingClientRect();center(r.width>b.clientWidth?$(`.bd[data-l="${k}"]`):p);r=p.getBoundingClientRect();const bot=innerHeight-(innerWidth<=1080?130:70);if(innerWidth<760||r.height>bot-90)scrollBy(0,r.top+r.height/2-innerHeight/2);else if(r.bottom>bot)scrollBy(0,r.bottom-bot);else if(r.top<110)scrollBy(0,r.top-110)}
+function focusLine(k){const p=$(`.ln[data-l="${k}"]`),b=$('#mapbox');let r=p.getBoundingClientRect();center(r.width>b.clientWidth?$(`.bd[data-l="${k}"]`):p);r=p.getBoundingClientRect();const bot=innerHeight-(innerWidth<=1080?130:70);if(innerWidth<=760&&!zm)$('#what').scrollIntoView({block:'start'});else if(innerWidth<760||r.height>bot-90)scrollBy(0,r.top+r.height/2-innerHeight/2);else if(r.bottom>bot)scrollBy(0,r.bottom-bot);else if(r.top<110)scrollBy(0,r.top-110)}
 function showLinks(id){$$('.lk').forEach(e=>e.classList.toggle('on',links||(!!id&&(e.dataset.a==id||e.dataset.b==id))))}
 function apply(){drawTrip();const any=line||f.size||q||trip,ok=ids.filter(match);
  $$('.st').forEach(e=>e.classList.toggle('dim',!ok.includes(e.dataset.id)));
