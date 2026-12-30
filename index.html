@@ -467,7 +467,7 @@ footer{border-top:1px solid var(--rule);margin-top:0;padding-top:34px}.fb{border
  .band h3{font-size:20px}.trip h3{font-size:21px}
 }
 @media (prefers-reduced-motion:reduce){.clk b i,.hero h1 i:after{animation:none}}
-@media (prefers-reduced-motion:reduce){.rt{display:none}html{scroll-behavior:auto}*{transition:none!important}.train{display:none}.rib path,.rib2 path,.tpl,.track,dialog,dialog::backdrop{animation:none!important}.rail{overflow-x:auto}#tstop{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.train{display:none}.rib path,.rib2 path,.tpl,.track,dialog,dialog::backdrop{animation:none!important}.rail{overflow-x:auto}#tstop{display:none}}
 </style>
 </head>
 <body>
@@ -778,8 +778,7 @@ $('#q').addEventListener('input',e=>{q=e.target.value.trim();apply()});
 $('#cmp').addEventListener('change',e=>{const n=+e.target.dataset.c;cmp[n]=e.target.value;store.set();compare();$(`[data-c="${n}"]`).focus()});
 $('#lang').addEventListener('click',()=>{L=L?0:1;store.set();render()});
 {let r='';const k=Object.values(LINES),P=i=>{const o=i*30;return`M${230+o} -20V${210-o*.41}L${470+o*.59} ${450-o*.82}H760`};k.forEach((l,i)=>{r+=`<path fill="none" stroke="${l.c}" stroke-width="22" pathLength="1" style="animation-delay:${i*.09}s" stroke-linejoin="round" d="${P(i)}"/>`});
- r+='<g class="cap"><rect x="277" y="34" width="86" height="26" rx="13"/><rect x="617" y="290" width="26" height="100" rx="13"/><circle cx="440" cy="62" r="9.5"/><circle cx="354" cy="334" r="9.5"/><circle cx="560" cy="450" r="9.5"/></g>';
- [[0,11,0],[3,13,-5],[6,12,-8.5],[9,10,-3]].forEach(([i,d,b])=>{r+=`<g class="rt"><rect x="-21" y="-6.5" width="42" height="13" rx="6.5" fill="#fff"/><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite" rotate="auto" path="${P(i)}"/></g>`});$('#rib').innerHTML=r;r='';k.forEach((l,i)=>{const o=i*9;r+=`<path fill="none" stroke="${l.c}" stroke-width="6.5" pathLength="1" style="animation-delay:${i*.06}s" stroke-linejoin="round" d="M-300 ${8+o}H${520-o*.414}l28 28H1300"/>`});$('#rib2').innerHTML=r}
+ r+='<g class="cap"><rect x="277" y="34" width="86" height="26" rx="13"/><rect x="617" y="290" width="26" height="100" rx="13"/><circle cx="440" cy="62" r="9.5"/><circle cx="354" cy="334" r="9.5"/><circle cx="560" cy="450" r="9.5"/></g>';$('#rib').innerHTML=r;r='';k.forEach((l,i)=>{const o=i*9;r+=`<path fill="none" stroke="${l.c}" stroke-width="6.5" pathLength="1" style="animation-delay:${i*.06}s" stroke-linejoin="round" d="M-300 ${8+o}H${520-o*.414}l28 28H1300"/>`});$('#rib2').innerHTML=r}
 function hash(){const h=location.hash.slice(1);if(h.startsWith('trip ')||h.startsWith('trip%20')){const k=h.replace('%20',' ').slice(5);if(JR.some(j=>j.id==k)){setTrip(k);goMap()}}if(C[h])show(h,false)}
 addEventListener('hashchange',hash);
 function fx(){window.__fx=1;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,R=$$('[data-rv]');
